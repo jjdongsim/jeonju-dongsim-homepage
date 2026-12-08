@@ -1,7 +1,7 @@
 (() => {
 const AREAS = [
   ['사회정서','https://jbdongsim.co.kr/images/area-01.png'],['영어','https://jbdongsim.co.kr/images/area-02.png'],['독서·문해력','https://jbdongsim.co.kr/images/area-03.png'],['과학','https://jbdongsim.co.kr/images/area-04.png'],['미술','https://jbdongsim.co.kr/images/area-05.png'],['영아·오감놀이','https://jbdongsim.co.kr/images/area-06.png'],
-  ['코딩·AI플랫폼','https://jbdongsim.co.kr/images/area-07.png'],['누리과정','https://jbdongsim.co.kr/images/area-08.png'],['생태','https://jbdongsim.co.kr/images/area-09.png'],['PBL프로젝트','https://jbdongsim.co.kr/images/area-11.png'],['한글·수','https://jbdongsim.co.kr/images/area-12.png']
+  ['코딩·AI플랫폼','https://jbdongsim.co.kr/images/area-07.png'],['누리과정','https://jbdongsim.co.kr/images/area-08.png'],['PBL프로젝트','https://jbdongsim.co.kr/images/area-11.png'],['한글·수','https://jbdongsim.co.kr/images/area-12.png']
 ];
 const PROGRAMS = [
   {area:'사회정서', name:'셀업키즈 (SEL UP)', vendor:'신한에듀', target:'유아(3,4,5세)', ages:['유아'], intro:'K-SEL 5대 역량을 놀이로 키우는 사회정서학습 프로그램입니다.', points:['K-SEL 5대 핵심역량 중심','1~3단계 사회정서 성장','SEL 그림책·게임·마음 일기장','매일 아침 클래스 타임 카드']},
@@ -23,16 +23,12 @@ const PROGRAMS = [
   {area:'영아·오감놀이', name:'하임슐레', vendor:'비상교육', target:'영아(1,2세)', ages:['영아'], intro:'놀이로 시작하는 영아 발달과업 프로그램입니다.', points:['K-DST 기반 5대 발달 영역 설계','신체·언어·인지·사회성·자조','흥미 교구→발달과업 교구→워크북','매호 발달과업 교구 2종·흥미 교구 1종','문해력 그림책·놀이 레시피','성장에 맞춰 깊어지는 5단계·KC 인증']},
   {area:'코딩·AI플랫폼', name:'챗키드로', vendor:'블루키즈', target:'유아(3,4,5세)', ages:['유아'], intro:'교사가 안내하는 AI 대화·코딩 로봇 수업입니다.', points:['3단계 코딩 로봇·드론·블록','원에서 1인 1교구 수업','수료 후 가정으로 지급','가정용 앱·디지털 워크북']},
   {area:'누리과정', name:'누리과정 플러스', vendor:'비상교육', target:'유아(3,4,5세)', ages:['유아'], intro:'누리과정 36개 주제를 담은 유아학교 통합 프로그램입니다.', points:['누리과정 36개 주제','실물 재료·EBS 누리샘 연계','영역별 활동 자료·지도서','가정 연계 자료 제공']},
-  {area:'생태', name:'초록별 도보미', vendor:'나은교육', target:'영유아(1,2,3,4,5세)', ages:['영아','유아'], intro:'자연놀이와 탄소중립을 배우는 통합 환경 교육입니다.', points:['자연놀이·탄소중립 2영역','돋보기·씨앗 심기 키트','분리배출함·기후 변화 실험','워크북·디지털 콘텐츠·가정 연계 QR']},
   {area:'코딩·AI플랫폼', name:'테비박스', vendor:'에듀앤플레이', target:'유아(3,4,5세)', ages:['유아'], intro:'놀이 중심 유아기관 통합 디지털 플랫폼입니다.', points:['매월 무료 콘텐츠 업데이트','누리과정·에듀·아트 BOX','AR 동물랜드 카드','테비홈 가정 연계']},
   {area:'코딩·AI플랫폼', name:'젤리아이', vendor:'키즈엠', target:'유아(3,4,5세)', ages:['유아'], intro:'오프라인과 AI 디지털을 잇는 유아 통합 플랫폼입니다.', points:['온·오프라인 블렌디드 학습','독서·한글·수학·영어·과학','한글·수학 어드벤처와 연동','젤리홈 가정 연계']},
-  {area:'PBL프로젝트', name:'나은프로젝트', vendor:'나은교육', target:'유아(3,4,5세)', ages:['유아'], intro:'6주 동안 한 주제를 깊이 탐구하는 프로젝트 수업입니다.', points:['6주 단위 프로젝트 수업','전시로 배움 나누기','부모참관 수업으로 마무리']},
   {area:'PBL프로젝트', name:'한국프로젝트', vendor:'한국프로젝트출판사', target:'영유아(2,3,4,5세)', ages:['영아','유아'], intro:'아이가 직접 질문하고 탐구하며 생각을 나누는 프로젝트 수업입니다.', points:['연 5회 주제 프로젝트','기대해·가게놀이·화가·동시·마무리','주제별 4주 수업 분량','온라인 교사 교육과 교사 지원 자료']},
   {area:'한글·수', label:'한글', name:'한글어드벤처', vendor:'키즈엠', target:'유아(3,4,5세)', ages:['유아'], intro:'자음 모음 캐릭터 스토리로 배우는 한글 수업입니다.', points:['매일 10분 데일리 콘텐츠','소리 중심 파닉스 커리큘럼','자음 모음 캐릭터 스토리','TV조선 3년간 전국 방영']},
   {area:'한글·수', label:'수학', name:'수학어드벤처', vendor:'키즈엠', target:'유아(3,4,5세)', ages:['유아'], intro:'AI 교구로 배우는 초등 연계 수학 프로그램입니다.', points:['2022 개정 초등과정 연계','수와 연산 등 5개 영역','초등 1·2학년 과정까지','실생활 수학 토핑']},
   {area:'한글·수', label:'수학', name:'매쓰캥거루', vendor:'트리니타스교육', target:'유아(3,4,5세)', ages:['유아'], intro:'전 세계 110개국이 참여하는 창의사고력 수학입니다.', points:['유아(3,4,5세) 3단계 시리즈 (각 10권)','언어·역사·문화·과학·예술 STEAM','국내 최초 IB형 주제탐구','교재 영어 only·영어/한글 선택']},
-  {area:'한글·수', name:'까르르한글수학', vendor:'섬김', target:'유아(3,4,5세)', ages:['유아'], intro:'한글·수학을 놀이 속에서 완성하는 유아 수업입니다.', points:['한글플러스·수학플러스 단계 수업','하루 15~20분 영상 수업','교사 상호작용·학습 앱 제공','만 5세 초등 이음 교육','매월 동화책 1권 (연 12권)']},
-  {area:'한글·수', name:'아이한글수', vendor:'아이발견', target:'유아(3,4,5세)', ages:['유아'], intro:'유아(3,4,5세)가 한글과 수학을 함께 익히는 놀이형 워크북 20권 세트입니다.', points:['연령별 한글 10권 + 수학 10권 (3세·4세·5세 단계)','한글: 자음·모음 → 낱말 읽고 쓰기 → 받침·문장','수학: 수 세기(최대 200) → 모으기·가르기 → 덧셈·뺄셈','알기→읽기→쓰기→다지기 반복학습 구성','숨은그림찾기·길찾기·낱말 퍼즐 놀이 활동']}
 ];
 const MEDIA = {"셀업키즈 (SEL UP)":[["2027 카탈로그","1hXRvcCWgInTzqo6lfmiLSWs2e5r8w2u2"],["노래 영상","1W70y34-LYfWkhrrmWknHCSMPvwdKLkAk"]],"아이마이미":[["2027 연간자료 (3세)","1xeRFpemiG29XikuvgO0UuaZSUuHDwe8E"],["2027 연간자료 (4세)","1wWd57UqiOJ92HWl4qovXPG9RAxVVUROT"],["2027 OT 영상","1yKrbuB5ahIYyR70cfhwKnwcOkFiEjGkW"]],"윙스 (WINGS)":[["프로그램 소개 PPT","1M6_SCENFmsdzoZ3m6J9qe1Vd9Yn0G_SE"],["홍보 영상","1aDTa3gcPeir1_9KI9IYsmwm08858unmi"]],"점핑잉글리시":[["카탈로그","18yDKMSeF3-BSeY4yItbtyNaMgWEYKkYL"]],"책보플러스":[["홍보 영상","1IBUEb7HvGTQlUld2dzcmNVs6jQmYkxzl"],["브로슈어","1xVhRrUhkB0FCdpJPpmkJ-5lSDBN17Vef"]],"이야기모자":[["소개 영상","1iHcszw4YtKG_fAQVOH6b7Vqw8HOeyE5h"],["2027 브로슈어","1nt1f8h60VivIof4CCOK1DnOvFSUfM3J8"]],"세힘":[["소개 영상 (2024)","1Y5FPSnaftjO_m5tL0lFja_JDwWCqm5Dt"],["소개 PPT (2025)","1lWwmtYOgTGlrWoOAEWpOhZESlBSham7R"]],"도대체과학연구소":[["홍보 영상","1q3huxk9Pv-FDZPDMKFjq_RAGlf0aDgwz"],["2027 브로슈어","1i7cxz8JtoIPVNjyHpu30Yk0PYyol5o68"]],"엉뚱한 과학":[["홍보 영상","17sLXJm06FdkKLKP1LzfLx7v6-n5Umovx"],["카탈로그","1F53ooKsAvqAba3gFxYehkQ05DK0er9pK"]],"꼬모아르떼":[["소개 영상 (2024)","115ceZwp8vnUr56SBKiRZ_ZTC56iGhOVI"],["카탈로그","1cSRF7zrXo1Ogv2a4k_B9Dg94m6TW-21x"]],"오플레이":[["OT 영상","1syDTOwyPH3ksydRx16jSyVazKV_mT4q5"],["OT 자료 PPT","1RBBt8Msgd_S4KVv_9Tk5sd4yEzJQKZ-x"],["2027 연간자료","1uxqsb6_97F9AR59uiyBJSvpAQwDM90wu"]],"플레이콩":[["홍보 영상","1cXOqIiinyIBpRAcDpIiPzWnafqRenk9A"],["2027 브로슈어","100GvMk2TkpUJ0pCFi2c_I_iktfWydLZ-"]],"하임슐레":[["소개 영상 (2024)","1SXFF783VoZHN979I7Gs5jiVWj9K68wHW"],["카탈로그","1HKxLCU6vSX3N5KRMc6tSTm_8gNkpP5dk"]],"챗키드로":[["코딩 소개 이미지 (2026)","1nPUXA_LFU_324Ue8CrGEPtsvQd-6eRrL"]],"누리과정 플러스":[["프로그램 소개 PPT","1zq3Vy-IJxe_rX3XBLLRz93rLRoFO9rYw"]],"초록별 도보미":[["소개 영상","13vpSpqmKM9EEEFy9_JtLAoT_jVzzhkBl"],["2027 브로슈어","1L-8cUPqDU66Y39YjuisDpDG5vUdba-0J"]],"테비박스":[["OT 자료 PDF (2026)","1nQmHKYBktSr_H2gO60xC5WASH0IfPtUo"]],"젤리아이":[["홍보 영상","1HJQBG7ft_wJCw1upQy4aiNbAz_wve5HZ"],["2027 브로슈어","1FgSuwIZVFUoKlNSjpG0SRyFaZwJlaoKN"]],"나은프로젝트":[["연간교육계획안 (2026)","1uRL6BWOq9VlD7RiGYfe0rqLlKEylKxxq"]],"한글어드벤처":[["홍보 영상","12JTJVDtR-aO5G8AMKToN270TyXecd70p"],["2027 브로슈어","1h7UxDbVmSIzXzlClUcSgksrOxXAvlPwA"]],"매쓰캥거루":[["홍보 영상","1HEyh_eBYmnzhZ1Ks0Ylor9vRMFAssJ24"],["2027 브로셔","1_yxOOtLTpncX5X6xbDbcyiFGz0MopQvb"]],"까르르한글수학":[["홍보 영상","1LOJR27wiyrTp2jl9KbyyGkC-oVGQ6O7Q"],["영업용 PPT","1Yi9yeapp0_ytoR4Ju7NIrN9HcnoFLq6s"]],"수학어드벤처":[["홍보 영상","1ZtpRV0IOfezQ140lnESzNlO730V8aJ9g"],["2027 브로슈어","1z2fkfWlXmDEZy9m6lIAel1OziBgjoGp_"]]};
 const TEL = '01050343866', KAKAO = 'mailto:jaj3939@naver.com';
@@ -46,7 +42,7 @@ const AREA_ALIAS = {'독서':'독서·문해력','영아반':'영아·오감놀�
 const areaOf = n => (n && AREA_ALIAS[n]) || n;
 const qArea = areaOf(q.get('area'));
 // 첫 화면·교육 프로그램 인포그래픽 11개 영역 위치 (그림 https://jbdongsim.co.kr/images/hero-3d-11.jpg 기준, % 좌표)
-const HERO_HOTS = [["독서·문해력",21.5,5.6,15,21],["영어",42.3,1.7,15,21],["과학",62,6.7,15,21],["미술",76.8,19.8,15,21],["누리과정",80.1,40.5,15,21],["생태",70.6,61,15,21],["한글·수",51.8,71.3,15,21],["PBL프로젝트",31.3,71.3,15,21],["코딩·AI플랫폼",13,60.3,15,21],["사회정서",4.2,40.7,15,21],["영아·오감놀이",6.8,20.8,15,21]];
+const HERO_HOTS = [["독서·문해력",21.5,5.6,15,21],["영어",42.3,1.7,15,21],["과학",62,6.7,15,21],["미술",76.8,19.8,15,21],["누리과정",80.1,40.5,15,21],["한글·수",51.8,71.3,15,21],["PBL프로젝트",31.3,71.3,15,21],["코딩·AI플랫폼",13,60.3,15,21],["사회정서",4.2,40.7,15,21],["영아·오감놀이",6.8,20.8,15,21]];
 
 // 메뉴 표시
 $$('[data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === page || a.dataset.p2 === page));
@@ -219,3 +215,210 @@ if (prog) addEventListener('scroll', () => { const h = document.documentElement;
   a.innerHTML = '<i><svg viewBox="0 0 24 24"><path d="M4 4h5v16H4zM9 4h5v16H9z"/><path d="M14.500 5.200l4.300-1.100 3.200 15-4.300 1.100z"/><path d="M5.500 8h2M10.500 8h2"/></svg></i>자료실';
   if (/^\/resources(\.html)?\/?$/.test(location.pathname)) { a.classList.add('on'); d.querySelectorAll('a.on').forEach(x=>x.classList.remove('on')); a.classList.add('on'); }
   const ab = d.querySelector('.dock-about'); if (ab) d.insertBefore(a, ab); else d.appendChild(a); })();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
