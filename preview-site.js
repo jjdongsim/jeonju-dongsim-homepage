@@ -422,3 +422,16 @@ if (prog) addEventListener('scroll', () => { const h = document.documentElement;
 
 
 
+
+;(() => {
+  document.querySelectorAll('.pin-link[data-area="생태"], .hero-hotspot[data-area="생태"]').forEach(el => el.remove());
+  document.querySelectorAll('meta[name="description"], meta[property="og:description"]').forEach(el => { el.content = el.content.replace(', 생태, ', ', '); });
+  const heroImage = document.querySelector('.phero-art img');
+  if (heroImage) heroImage.alt = '교육 영역을 표현한 3D 인포그래픽';
+})();
+
+
+
+
+
+
